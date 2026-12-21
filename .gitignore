@@ -1,0 +1,10 @@
+# Never commit secrets or data
+.env
+*.env
+config.toml
+*.sqlite*
+*.sql
+*.sql.gz
+*.key
+*.pem
+credentials*.json

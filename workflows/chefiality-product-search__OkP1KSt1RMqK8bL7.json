@@ -1,0 +1,139 @@
+{
+  "updatedAt": "2026-06-10T11:05:30.618Z",
+  "createdAt": "2026-05-30T08:01:59.968Z",
+  "id": "OkP1KSt1RMqK8bL7",
+  "name": "Chefiality Product Search",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "query"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "489b4945-05cc-4fa0-acf1-fc06359a54f9",
+      "name": "When Executed by Another Workflow",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_uzVDYhI0OrEDQ2Vg7l0q36x5YUARgTwvP1h3YDtnOw",
+          "mode": "list",
+          "cachedResultName": "chefiality",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_uzVDYhI0OrEDQ2Vg7l0q36x5YUARgTwvP1h3YDtnOw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1244405251,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_uzVDYhI0OrEDQ2Vg7l0q36x5YUARgTwvP1h3YDtnOw/edit#gid=1244405251"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b342f181-0d7f-448f-94a8-7046e9d0aac8",
+      "name": "Get Products",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const query = $('When Executed by Another Workflow').first().json.query?.toLowerCase().trim() || '';\nconst allProducts = $('Get Products').all();\n\nif (!query) return [];\n\n// Normalize: remove punctuation, extra spaces\nfunction normalize(str) {\n  return (str || '').toLowerCase().replace(/[^a-z0-9\\s]/g, '').trim();\n}\n\n// Levenshtein distance for typo tolerance\nfunction levenshtein(a, b) {\n  if (a.length === 0) return b.length;\n  if (b.length === 0) return a.length;\n  const matrix = Array.from({ length: b.length + 1 }, (_, i) => [i]);\n  matrix[0] = Array.from({ length: a.length + 1 }, (_, i) => i);\n  for (let i = 1; i <= b.length; i++) {\n    for (let j = 1; j <= a.length; j++) {\n      matrix[i][j] = b[i-1] === a[j-1]\n        ? matrix[i-1][j-1]\n        : Math.min(matrix[i-1][j-1] + 1, matrix[i][j-1] + 1, matrix[i-1][j] + 1);\n    }\n  }\n  return matrix[b.length][a.length];\n}\n\nfunction similarity(productName, searchQuery) {\n  productName = normalize(productName);\n  searchQuery = normalize(searchQuery);\n\n  if (!productName || !searchQuery) return 0;\n\n  // Exact match\n  if (productName === searchQuery) return 100;\n\n  // Direct contains\n  if (productName.includes(searchQuery)) return 95;\n  if (searchQuery.includes(productName)) return 88;\n\n  const queryWords = searchQuery.split(/\\s+/).filter(w => w.length > 1);\n  const productWords = productName.split(/\\s+/);\n\n  let matchScore = 0;\n\n  queryWords.forEach(qWord => {\n    let bestWordScore = 0;\n\n    productWords.forEach(pWord => {\n      // Exact word match\n      if (pWord === qWord) { bestWordScore = Math.max(bestWordScore, 100); return; }\n\n      // Prefix match (e.g. \"choc\" → \"chocolate\")\n      if (pWord.startsWith(qWord) && qWord.length > 2) { bestWordScore = Math.max(bestWordScore, 85); return; }\n      if (qWord.startsWith(pWord) && pWord.length > 2) { bestWordScore = Math.max(bestWordScore, 80); return; }\n\n      // Typo tolerance via Levenshtein (only for longer words)\n      if (qWord.length > 4 && pWord.length > 4) {\n        const dist = levenshtein(qWord, pWord);\n        const maxLen = Math.max(qWord.length, pWord.length);\n        const typoScore = ((maxLen - dist) / maxLen) * 75;\n        bestWordScore = Math.max(bestWordScore, typoScore);\n      }\n    });\n\n    matchScore += bestWordScore;\n  });\n\n  return queryWords.length > 0 ? matchScore / queryWords.length : 0;\n}\n\nconst matches = allProducts\n  .map(item => ({\n    ...item.json,\n    score: similarity(item.json.Title || '', query)\n  }))\n  .filter(item => item.score > 35)\n  .sort((a, b) => b.score - a.score)\n  .slice(0, 10);\n\nif (matches.length === 0) return [];\n\nreturn matches.map(({ score, ...productData }) => ({\n  json: {\n    Title: productData.Title,\n    Price: productData.Price,\n    Status: productData.Status,\n    Link: productData.Link\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "0104d00d-3665-4279-a933-77f0ed4fe8ef",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Products": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "c165914e-65bf-4d62-88cc-9cbeee080a84",
+  "activeVersionId": "c165914e-65bf-4d62-88cc-9cbeee080a84",
+  "versionCounter": 6,
+  "triggerCount": 0,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-05-30T08:01:59.971Z",
+      "createdAt": "2026-05-30T08:01:59.971Z",
+      "role": "workflow:owner",
+      "workflowId": "OkP1KSt1RMqK8bL7",
+      "projectId": "ml4y4dQWNzxnwMiX",
+      "project": {
+        "updatedAt": "2026-05-30T08:09:18.560Z",
+        "createdAt": "2026-05-29T07:55:14.084Z",
+        "id": "ml4y4dQWNzxnwMiX",
+        "name": "Anas Iqbal <devsol.pk@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "86537309-eed6-4855-ab60-e869a9d54ccb"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": "Version c165914e",
+    "description": ""
+  }
+}

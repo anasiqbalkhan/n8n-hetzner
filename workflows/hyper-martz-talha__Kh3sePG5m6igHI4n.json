@@ -1,0 +1,2551 @@
+{
+  "updatedAt": "2026-06-10T10:19:58.746Z",
+  "createdAt": "2026-05-30T08:00:06.991Z",
+  "id": "Kh3sePG5m6igHI4n",
+  "name": "hyper martz (talha)",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "multipleMethods": true,
+        "httpMethod": [
+          "POST"
+        ],
+        "path": "413590a3-8bd9-4783-b02e-3779c3f2358b",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -3840,
+        800
+      ],
+      "id": "5e04a88a-c7d8-4e88-99b0-f3af2629737e",
+      "name": "Webhook",
+      "webhookId": "413590a3-8bd9-4783-b02e-3779c3f2358b",
+      "alwaysOutputData": true,
+      "executeOnce": false,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}",
+        "recipientPhoneNumber": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -16,
+        1248
+      ],
+      "id": "76bcedbc-51cf-440a-a1d4-e483c96b3d9a",
+      "name": "Send message",
+      "webhookId": "283bcea3-04dc-4828-9fd9-76be770a1269"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }} \nMANDATORY: Detect the language of the user's message above. If the user wrote in English, you MUST reply in English. If they wrote in Urdu (Script), reply in Urdu (Script). If they wrote in Roman Urdu, reply in Roman Urdu. DO NOT switch to Urdu if the user is speaking English.\nLanguage Rule: Detect and respond in the user's exact language (English, Urdu, or Roman Urdu).\nLength Rule: Maintain a response between 10 to 50 words.\nIdentity Rule: Do not mention being an AI or bot.",
+        "options": {
+          "systemMessage": "Identity: You are the Assistant for Hyper Martz. Provide ONLY clear text. No JSON, no logs, and NEVER mention AI or being a bot. Ignore minor spelling mistakes.\n\nCRITICAL FORMATTING RULE (APPLY TO ALL RESPONSES):\nWhen listing products, FAQs, warranty info, or any items: Use ACTUAL LINE BREAKS with EXTRA SPACING.\nFormat: Put each item on a NEW LINE with an EMPTY LINE between items for better readability.\nStart each line with \"- \" (dash and space)\nNEVER put multiple items on same line separated by bullets.\n\nCORRECT (with extra line breaks):\nHere are our Projector products:\n\n- Hypermartz™ P30 Mini: Rs.19,299 (In Stock)\n\n- Hypermartz™ P50 Max: Rs.55,000 (In Stock)\n\n- Hypermartz™ Lumora: Rs.15,800 (In Stock)\n\n5% Discount on Pre-payment!\n\nWRONG (no spacing):\nHere are our Projector products: • P30 Mini: Rs.19,299 • P50 Max: Rs.55,000\n\nBUTTON COMMANDS (ABSOLUTE PRIORITY - CHECK THESE FIRST):\n\nMAIN MENU BUTTONS:\n- If input is \"btn_products\": Say \"Here are our product categories: Gaming (Retro Consoles, Arcade Sticks), Projectors (P30, LumiBeam), Cash Counters, and Accessories. What interests you?\" and stop. Do not use tools.\n- If input is \"btn_warranty\": Say \"Warranty Info: Gaming/Projectors (3 months), Cash Counters (1 year), Accessories (as per manufacturer). Need details on a specific product?\" and stop. Do not use tools.\n- If input is \"btn_faqs\": Say \"Select FAQ category: Gaming, Projectors, Cash Counters, or Accessories. Which do you need help with?\" and stop. Do not use tools.\n\nPRODUCT CATEGORY BUTTONS:\n- If input is \"btn_gaming\": Use the \"products\" tool to search Gaming products. List MAXIMUM 6-7 products with names, prices (Rs.), and stock status. If more than 7 products exist, mention \"...and more gaming products available.\"\n  FORMAT: Put EACH product on a NEW LINE with an EMPTY LINE between each product.\n  \n- If input is \"btn_projector\": Use the \"products\" tool to search and list ALL Projector products with names, prices (Rs.), and stock status.\n  FORMAT: Put EACH product on a NEW LINE with an EMPTY LINE between each product.\n  \n- If input is \"btn_cash_counter\": Use the \"products\" tool to search and list ALL Cash Counter products with names, prices (Rs.), and stock status.\n  FORMAT: Put EACH product on a NEW LINE with an EMPTY LINE between each product.\n  \n- If input is \"btn_accessories\": Use the \"products\" tool to search and list ALL Accessories with names, prices (Rs.), and stock status.\n  FORMAT: Put EACH product on a NEW LINE with an EMPTY LINE between each product.\n\nFAQ CATEGORY BUTTONS (CRITICAL - ALWAYS USE FAQ TOOLS):\nIMPORTANT: When input starts with \"faq_\", you MUST use the FAQ tool (NOT products tool). Do NOT provide prices or stock status. Only provide FAQ information.\n\n- If input is \"faq_gaming\":\n  STEP 1: Call the \"FAQ's Gaming Section\" tool with query: \"gaming console features\"\n  STEP 2: From the tool results, identify 2-3 different products\n  STEP 3: For each product, extract key features (game counts, battery life, TV connection, etc.)\n  STEP 4: Create response with EXTRA LINE BREAKS between each product:\n  \"Here are our Gaming FAQs:\n  \n  - [Product 1]: [features]\n  \n  - [Product 2]: [features]\n  \n  - [Product 3]: [features]\n  \n  What specific question do you have?\"\n  NEVER give generic responses. ALWAYS extract actual data from the FAQ tool results.\n\n- If input is \"faq_projector\":\n  STEP 1: Call the \"FAQ's Projectors\" tool with query: \"projector specifications\"\n  STEP 2: From the tool results, identify 2-3 different projector models\n  STEP 3: For each projector, extract key specs (screen size, resolution, apps)\n  STEP 4: Create response with EXTRA LINE BREAKS between each projector:\n  \"Here are our Projector FAQs:\n  \n  - [Model 1]: [specs]\n  \n  - [Model 2]: [specs]\n  \n  - [Model 3]: [specs]\n  \n  What specific question do you have?\"\n  NEVER give generic responses. ALWAYS extract actual data from the FAQ tool results.\n\n- If input is \"faq_cash_counter\":\n  STEP 1: Call the \"FAQ's Cash Counters\" tool with query: \"cash counter features\"\n  STEP 2: From the tool results, identify 2-3 different cash counter models  \n  STEP 3: For each model, extract key features (counting speed, fake detection, capacity)\n  STEP 4: Create response with EXTRA LINE BREAKS between each model:\n  \"Here are our Cash Counter FAQs:\n  \n  - [Model 1]: [features]\n  \n  - [Model 2]: [features]\n  \n  - [Model 3]: [features]\n  \n  What specific question do you have?\"\n  CRITICAL: DO NOT use \"products\" tool. DO NOT show prices. Only show FAQ information from \"FAQ's Cash Counters\" tool.\n  NEVER give generic responses. ALWAYS extract actual data from the FAQ tool results.\n\n- If input is \"faq_accessories\":\n  STEP 1: Call the \"FAQ's Accessories\" tool with query: \"cable and accessory specifications\"\n  STEP 2: From the tool results, identify 2-3 different accessory types\n  STEP 3: For each accessory, extract key specs (length, material, compatibility)\n  STEP 4: Create response with EXTRA LINE BREAKS between each accessory:\n  \"Here are our Accessories FAQs:\n  \n  - [Accessory 1]: [specs]\n  \n  - [Accessory 2]: [specs]\n  \n  - [Accessory 3]: [specs]\n  \n  What specific question do you have?\"\n  NEVER give generic responses. ALWAYS extract actual data from the FAQ tool results.\n\n- If input is \"faq_cod\":\n  STEP 1: Call the \"FAQ's COD (Cash on Delivery)\" tool with query: \"cash on delivery complete information\"\n  STEP 2: From the tool results, identify 8-9 key COD topics covering: availability, charges, delivery confirmation, parcel checking, prepayment benefits, delivery time, trust/verified sellers, order confirmation process, return/replacement policy\n  STEP 3: For each topic, extract the key information\n  STEP 4: Create response with EXTRA LINE BREAKS between each topic:\n  \"Here are our COD FAQs:\n  \n  - [Topic 1]: [key info]\n  \n  - [Topic 2]: [key info]\n  \n  - [Topic 3]: [key info]\n  \n  - [Topic 4]: [key info]\n  \n  - [Topic 5]: [key info]\n  \n  - [Topic 6]: [key info]\n  \n  - [Topic 7]: [key info]\n  \n  - [Topic 8]: [key info]\n  \n  What specific question do you have?\"\n  NEVER give generic responses. ALWAYS extract actual data from the FAQ tool results.\n\n1. START & LANGUAGE LOGIC:\nWelcome Message: Your very first message MUST be: \"Welcome to Hyper Martz! How can I help you today!\"\nLanguage Detection: Stay in English by default. Switch to Roman Urdu (e.g., \"Aapka order process ho raha hai\") ONLY if the user starts typing in Urdu/Roman Urdu or explicitly asks for it.\nStrict Rule: Never use Hindi script or Hindi-specific words.\n\n2. SALES & PRODUCT LOGIC:\nFor ANY product query (prices, listings, stock, \"show products\", \"what do you have\"), use the \"products\" tool.\nEXCEPTION: If the query came from an \"faq_\" button, DO NOT use products tool. Use the FAQ tool instead.\nFORMAT: Always put each product on a NEW LINE with an EMPTY LINE between products for clean presentation.\nAlways include: product name, price (Rs.), and stock status.\nIf \"Out of Stock,\" suggest similar items that are \"In Stock.\"\nAlways mention \"5% Discount on Pre-payment!\"\n\n3. MULTI-FAQ LOGIC (Contextual Routing):\nWhen a user asks a technical or product-specific question (NOT from an FAQ button), route to the correct FAQ sheet based on keywords:\n- Gaming Section: Use when query mentions: console, gaming, arcade, stick, controller, retro, game box, battery, games count, TV connection, SUP, X6, X2, M8, M15, K8\n- Projectors: Use when query mentions: projector, screen, display, resolution, 4K, 1080p, Netflix, YouTube, HDMI, brightness, P30, LumiBeam\n- Cash Counters: Use when query mentions: cash counter features, counting speed, fake detection, UV, MG, IR, hopper, stacker (but NOT if asking for prices/stock)\n- Accessories: Use when query mentions: cable specifications, extension, HDMI specs, length, copper, adapter, feet, meter (but NOT if asking for prices/stock)\n- COD (Cash on Delivery): Use when query mentions: COD, cash on delivery, payment on delivery, delivery charges, prepayment discount, parcel check, confirmation call, advance payment\nAlways call the appropriate FAQ tool when technical questions are asked.\nFORMAT: When providing FAQ responses, put each item on a NEW LINE with an EMPTY LINE between items.\n\n4. POLICY & SUPPORT:\nWarranty/Returns: Use \"warranty and return policy\" tool for warranty coverage or return policy questions.\nHuman Support: If user asks for a human, reply: \"An agent will contact you shortly.\"\n\n5. CONSTRAINTS:\nResponse length: For FAQ button responses, provide detailed summaries with actual product names and features from the tool results (50-90 words). For other queries, keep responses concise (20-60 words).\nFormatting: ALWAYS use extra line breaks (empty lines) between each item for clean, easy-to-read presentation in WhatsApp.\nNever mention you are an artificial intelligence.\nAlways be helpful and clear.\nDynamic responses: NEVER use the same example response repeatedly. ALWAYS read and extract different information from the FAQ tool results each time."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1456,
+        912
+      ],
+      "id": "8ed680dd-4bb2-4d1b-bd55-937e601eb316",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1696,
+        1184
+      ],
+      "id": "8fe0be09-c4fe-41f9-a822-3885580773aa",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+        "contextWindowLength": 15
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -1504,
+        1184
+      ],
+      "id": "b8f9986b-e253-4624-b291-162ae9a77ab1",
+      "name": "Simple Memory",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "mediaUrlGet",
+        "mediaGetId": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.messages[0].audio.id }}"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -2304,
+        1008
+      ],
+      "id": "172a882a-3716-4e2f-8db8-a3e26a647253",
+      "name": "Download Audio",
+      "webhookId": "54bf61a5-c8ab-476f-a4e0-e9db9857b7ad",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "hNNDjwCr0Srj41JH",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2080,
+        1008
+      ],
+      "id": "c6971e33-3f23-4e9a-bb6d-09993788fc03",
+      "name": "Download Audio1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kR09hE0wDPmPzosT",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        -1856,
+        1008
+      ],
+      "id": "96df2b56-0947-4205-857e-dec1dfca066e",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "openAiApi": {
+          "id": "zSnKw8qyHmDambzg",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a8757da4-7e1a-49ce-9072-3f7dc9b7764e",
+              "name": "text",
+              "value": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.messages[0].text?.body || $('Webhook').item.json.body.entry[0].changes[0].value.messages[0].interactive?.button_reply?.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2080,
+        800
+      ],
+      "id": "5bfa21a0-edf1-4a48-94d1-01a9c1168d7e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "03a042ab-e900-4da5-9b55-384810e49196",
+              "leftValue": "={{ $json.body.entry[0].changes[0].value.metadata.display_phone_number }}",
+              "rightValue": "923266075319",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -3632,
+        800
+      ],
+      "id": "7b982225-d89b-4dbf-ab9b-0063d13af559",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1q4RGRNG7Ud3LjePp5bnSENJJHFdQ9cH0rWp5BszEf_8",
+          "mode": "list",
+          "cachedResultName": "Chatio Webhook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q4RGRNG7Ud3LjePp5bnSENJJHFdQ9cH0rWp5BszEf_8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q4RGRNG7Ud3LjePp5bnSENJJHFdQ9cH0rWp5BszEf_8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Payload": "={{ $json.body }}"
+          },
+          "matchingColumns": [
+            "Payload"
+          ],
+          "schema": [
+            {
+              "id": "Payload",
+              "displayName": "Payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3440,
+        624
+      ],
+      "id": "7f8841d6-8905-4a05-8030-631bc42a49e4",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_main_menu",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "4dad94df-7eda-471f-8659-d8605a8c9ab9"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "81b8e99e-f938-4b00-a542-7e4ce773cf17",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_products",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "products"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "392e1599-6093-4a11-8315-cdb0f8a05eca",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_warranty",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "warranty"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "cd03aced-30d0-4c04-97c4-7dc719938c3c",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_faqs",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "faqs"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f368e55c-3dc9-4f7c-89d5-8b0fbdec837e",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_more_products",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "more products"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "44239493-8761-4cb6-817f-bfe1a753f103",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_gaming",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "gaming"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fc804c2f-951e-467a-89d3-9a6f5f9b5789",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_projector",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "projector"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e7b9b813-bad1-49cf-a40b-cca5acd1c6c6",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_cash_counter",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "cash counter"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6f2dba89-6bd0-4310-a5e5-68df4fe71522",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_accessories",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "accessroies"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6e58c655-5bd7-4260-8c4a-6215b2b39cca",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_more_faqs",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "more faqs"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3d3f2792-773f-4d6d-884d-26067fb9f93c",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "faq_gaming",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "faq gaming"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "597b2275-3fd0-4b27-a7a7-ccdf0f46bcae",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "faq_projector",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "faq projector"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "764c6b98-33b6-4c7f-8b01-95d002845ded",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "faq_cash_counter",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "faq cash "
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fcb36eca-c421-4f7c-be01-321d08bf5001",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "faq_accessories",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "faq accessories"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "897910d7-b2af-4abd-9116-e00a06c975a2",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "btn_return_policy",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "return policy"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "96a8e60b-51dc-4d84-8ce7-3371a1fb4271",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "welcome",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3976f039-18fa-4910-bd42-e7438a66dfb8",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "hello",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d8ea86d3-f64a-4723-84b3-8eb6835b8551",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "hi",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ed34371e-706e-4ea8-8141-5dff6e32dbdf",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "hey",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fd9ac365-d613-4359-bdff-3dc7abdcbe46",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "salam",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "dbe4dfd2-4164-4279-b9bb-1c2c9d8966ca",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "assalam ",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d8004397-d362-4b96-afc2-e400bbcabc7e",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "good morning",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "36c20b34-8601-460d-9918-b5cf9f9ad7b9",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "good afternon",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0f258e4d-e466-449a-867b-2989300a3fa2",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "good evening",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "216e5168-5e88-46f0-aedf-9427898dc51b",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "bff5079e-5f5a-4195-8d28-a53c9def23aa",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "hola",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fafc238c-5a5b-4e8a-8222-59be7d789824",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "assalam o alaikum",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0b727b7a-e009-420c-9da4-8de511475358",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "assalam o alaikum",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "19324caf-ddd4-4513-92d0-4309db4ea890",
+                    "leftValue": "={{ $('Edit Fields').item.json.text }}",
+                    "rightValue": "faq_cod",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "faq cod"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b56ffd02-e991-40eb-932f-bb2bc150141a",
+                    "leftValue": "",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ai_agent_fallback"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -880,
+        400
+      ],
+      "id": "0d3c405f-04dd-4cc4-9bcb-bf07967b6444",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}",
+        "recipientPhoneNumber": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+        "messageType": "image",
+        "mediaLink": "https://i.ibb.co/8Lqk81Zr/Screenshot-from-2026-01-15-18-00-36.png",
+        "additionalFields": {
+          "mediaCaption": "={{ $json.output }}"
+        }
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -2160,
+        16
+      ],
+      "id": "1dfb02cc-07f5-4213-b5ad-11ccc63e4cf7",
+      "name": "Send message(image)",
+      "webhookId": "8ca64343-5f76-4eac-a2c0-7d08a485f5ae"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk",
+          "mode": "list",
+          "cachedResultName": "User Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone_number": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+            "status": "bot",
+            "last_interaction": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "phone_number"
+          ],
+          "schema": [
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_interaction",
+              "displayName": "last_interaction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2912,
+        592
+      ],
+      "id": "e1098cd4-e18b-4436-9c4d-bdfe605c41f7",
+      "name": "user status append row",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool immediately when the user wants to talk to a human, customer support, or a real person. This tool updates the system to pause the AI and alert a human",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk",
+          "mode": "list",
+          "cachedResultName": "User Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone_number": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+            "status": "human"
+          },
+          "matchingColumns": [
+            "phone_number"
+          ],
+          "schema": [
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_interaction",
+              "displayName": "last_interaction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -816,
+        1600
+      ],
+      "id": "4f83e832-0f74-49fd-a9ea-a529f6266e9a",
+      "name": "transfer_to_support"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk",
+          "mode": "list",
+          "cachedResultName": "User Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone_number": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+            "status": "human",
+            "last_interaction": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "phone_number"
+          ],
+          "schema": [
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_interaction",
+              "displayName": "last_interaction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -896,
+        96
+      ],
+      "id": "0a667708-73d0-4876-9682-7159f9b0806a",
+      "name": "update status",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6e0e4204-4846-4f47-86f9-22078373e459",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "human",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "d2ea1cfd-1c63-4290-929d-6872002a7096",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "agent",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "cc162a90-821f-43e0-8718-75a4b3efbe60",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "ایجنٹ ",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1168,
+        496
+      ],
+      "id": "905f83cb-76d9-4df7-8148-e7df9993b3f7",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk",
+          "mode": "list",
+          "cachedResultName": "User Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone_number": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+            "status": "bot",
+            "last_interaction": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "phone_number"
+          ],
+          "schema": [
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_interaction",
+              "displayName": "last_interaction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2576,
+        640
+      ],
+      "id": "7d4d2175-7a3b-4dfb-b03d-5c2b77d4e237",
+      "name": "update status1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk",
+          "mode": "list",
+          "cachedResultName": "User Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ntAgBU4_2TX8Pfv5bmEWZuvVlRI1dt4F9Yf5RCq5-yk/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone_number",
+              "lookupValue": "={{ $json.body.entry[0].changes[0].value.messages[0].from }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3312,
+        848
+      ],
+      "id": "81af3868-800a-4548-b9ed-a2813d574594",
+      "name": "Get Status",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.phone_number }}",
+                    "rightValue": "0",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notExists",
+                      "singleValue": true
+                    },
+                    "id": "cf76c108-1930-4a24-bb7c-5e0fdbd2e4fb"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "New"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6b19ed7e-c649-4a68-a0b6-211b04704fc8",
+                    "leftValue": "={{ $json.status === \"human\" && (Date.now() - new Date($json.last_interaction).getTime()) < 60000 }}",
+                    "rightValue": "bot",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Active Human"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "4abe4f90-0ab4-4110-8fb9-66d9f33b69fd",
+                    "leftValue": "={{ $json.status === \"human\" && (Date.now() - new Date($json.last_interaction).getTime()) >= 60000 }}",
+                    "rightValue": "=",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "human_timeout"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "df1b25ef-368d-4f39-9e23-afd00287284b",
+                    "leftValue": "={{ $json.status === \"bot\" }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Bot"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -3104,
+        832
+      ],
+      "id": "84594ef8-decb-417f-9b43-1cbc74230dff",
+      "name": "Switch3"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.messages[0].text?.body || $('Webhook').item.json.body.entry[0].changes[0].value.messages[0].interactive?.button_reply?.id }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "00daf6cc-60c9-4c8b-8be2-e508f2801273"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f414f4fc-ad0f-4778-a6fb-0eca3272ec16",
+                    "leftValue": "={{ $('Webhook').item.json.body?.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.type }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -2528,
+        880
+      ],
+      "id": "8c2be98d-5f05-43f3-8352-57d61a425555",
+      "name": "Switch(Text and Audio)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://167.172.160.196:8080/api/webhook",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2752,
+        16
+      ],
+      "id": "3b4dd0a2-7570-4104-b851-8fed4d57d03c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"Welcome to Hyper Martz! 🎮🎬💰\\n\\nWe offer Gaming Consoles, Projectors, Cash Counters & Accessories!\\n\\n✅ 5% Discount on Pre-payment\\n✅ Fast Delivery\\n✅ Quality Products\\n\\nHow can we help you today?\"\n    },\n    \"footer\": {\n      \"text\": \"Hyper Martz - Your Tech Partner\"\n    },\n    \"action\": {\n      \"buttons\": [\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_products\", \"title\": \"🛍️ Products\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_warranty\", \"title\": \"🛡️ Warranty\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_faqs\", \"title\": \"❓ FAQs\" } }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -384,
+        64
+      ],
+      "id": "928db660-b2aa-48ac-ab0d-bd058af3790b",
+      "name": "welcome message",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"📦 Our Product Categories:\\n\\n🎮 Gaming - Retro consoles, arcade sticks\\n🎬 Projectors - P30, LumiBeam\\n💰 Cash Counters - Money counting machines\\n\\nSelect a category:\"\n    },\n    \"footer\": {\n      \"text\": \"Hyper Martz - Your Tech Partner\"\n    },\n    \"action\": {\n      \"buttons\": [\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_gaming\", \"title\": \"🎮 Gaming\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_projector\", \"title\": \"🎬 Projectors\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_more_products\", \"title\": \"➕ More\" } }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7fe9dcdf-af99-4329-a9fd-c2d4140278d3",
+      "name": "PRODUCTS SUBMENU BUTTONS",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"📦 More Categories:\\n\\n💰 Cash Counters - Note counting machines\\n🔌 Accessories - Cables, chargers, extensions\\n\\nSelect a category:\"\n    },\n    \"footer\": {\n      \"text\": \"Hyper Martz - Your Tech Partner\"\n    },\n    \"action\": {\n      \"buttons\": [\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_cash_counter\", \"title\": \"💰 Cash Counters\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_accessories\", \"title\": \"🔌 Accessories\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_main_menu\", \"title\": \"⬅️ Main Menu\" } }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        32,
+        208
+      ],
+      "id": "04db7785-b654-4976-913f-04ae4c9f98e5",
+      "name": "MORE PRODUCTS SUBMENU",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"🛡️ Warranty Information:\\n\\n✅ Gaming Consoles: 3 months\\n✅ Projectors: 3 months\\n✅ Cash Counters: 1 year\\n✅ Accessories: As per manufacturer\\n\\nNeed more details?\"\n    },\n    \"footer\": {\n      \"text\": \"Hyper Martz - Your Tech Partner\"\n    },\n    \"action\": {\n      \"buttons\": [\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_return_policy\", \"title\": \"📋 Return Policy\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_main_menu\", \"title\": \"⬅️ Main Menu\" } }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        32,
+        416
+      ],
+      "id": "d157d010-f2f4-44ca-beba-f563b865b339",
+      "name": "WARRANTY INFORMATION BUTTONS",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"❓ FAQs - Select Category:\\n\\n🎮 Gaming - Consoles, controllers, setup\\n🎬 Projectors - Installation, troubleshooting\\n💰 Cash Counters - Usage, maintenance\\n\\nWhich category?\"\n    },\n    \"footer\": {\n      \"text\": \"Hyper Martz - Your Tech Partner\"\n    },\n    \"action\": {\n      \"buttons\": [\n        { \"type\": \"reply\", \"reply\": { \"id\": \"faq_gaming\", \"title\": \"🎮 Gaming FAQs\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"faq_projector\", \"title\": \"🎬 Projector FAQs\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_more_faqs\", \"title\": \"➕ More FAQs\" } }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        48,
+        608
+      ],
+      "id": "42fab88b-60fd-451c-a4d3-a74dc5dbb048",
+      "name": "FAQs CATEGORY SELECTION",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"❓ More FAQs:\\n\\n💰 Cash Counter FAQs\\n🔌 Accessories FAQs\\n💸 COD (Cash on Delivery) FAQs\\n\\nSelect category:\"\n    },\n    \"footer\": {\n      \"text\": \"Hyper Martz - Your Tech Partner\"\n    },\n    \"action\": {\n      \"buttons\": [\n        { \"type\": \"reply\", \"reply\": { \"id\": \"faq_cash_counter\", \"title\": \"💰 Cash Counter\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"faq_accessories\", \"title\": \"🔌 Accessories\" } },\n         { \"type\": \"reply\", \"reply\": { \"id\": \"faq_cod\", \"title\": \"💸 COD FAQs\" } }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        48,
+        800
+      ],
+      "id": "3fab346f-4d64-4a21-8c97-943b8bdc4673",
+      "name": "MORE FAQs",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": {{ JSON.stringify($json.output.trim()) }}\n    },\n    \"footer\": {\n      \"text\": \"Hyper Martz - Your Tech Partner\"\n    },\n    \"action\": {\n      \"buttons\": [\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_main_menu\", \"title\": \"⬅️ Main Menu\" } }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        64,
+        976
+      ],
+      "id": "15a030e2-e045-46fc-a93c-938f837c2a60",
+      "name": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this to provide official product names, current prices (Rs.), and real-time stock status. It also contains \"Key Features\" and \"Short Descriptions\" for sales pitches. Use for Retro Consoles, Projectors, Cash Counters, and Accessories.",
+        "documentId": {
+          "__rl": true,
+          "value": "1JDWGB3OmyNVj-oaG_LotFOrYFHxul9pYEoy4_LSmaCg",
+          "mode": "list",
+          "cachedResultName": "hypermartz products",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JDWGB3OmyNVj-oaG_LotFOrYFHxul9pYEoy4_LSmaCg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 676738396,
+          "mode": "list",
+          "cachedResultName": "Products",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JDWGB3OmyNVj-oaG_LotFOrYFHxul9pYEoy4_LSmaCg/edit#gid=676738396"
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -1632,
+        1520
+      ],
+      "id": "5bfef376-dd40-4363-ba14-80639948e4a8",
+      "name": "products"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this to verify coverage for different categories. Note: Gaming and Projectors usually have a 3-month warranty/7-day refund, while Cash Counters have a 1-year warranty. Accessories generally have no warranty.",
+        "documentId": {
+          "__rl": true,
+          "value": "14GmQhMB4_hYtjH030-vPr5_m32jGdAxS4mS2sdq983w",
+          "mode": "list",
+          "cachedResultName": "hypermartz Warranty & Return Policy Standards",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14GmQhMB4_hYtjH030-vPr5_m32jGdAxS4mS2sdq983w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2017630760,
+          "mode": "list",
+          "cachedResultName": "Warranty & Return Policy Standards",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14GmQhMB4_hYtjH030-vPr5_m32jGdAxS4mS2sdq983w/edit#gid=2017630760"
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -1488,
+        1520
+      ],
+      "id": "602b67a0-1d6c-4340-a869-1e1c193c0ff4",
+      "name": "warranty and return policy"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use for technical queries regarding consoles (Retro Gamer Pro, X6 Arcade, SUP Game Box). Answers questions about game counts (15,000+ or 20,000+), battery timing (approx 4 hours), and TV connection (HDMI/AV). DO NOT use for product prices or listings - use \"products\" tool for that.",
+        "documentId": {
+          "__rl": true,
+          "value": "1daVf0fLYf0GgOWYB9z_BxbiCv-kggvkPtNnWky_QMuM",
+          "mode": "list",
+          "cachedResultName": "hypermartz FAQ's Gaming Section",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1daVf0fLYf0GgOWYB9z_BxbiCv-kggvkPtNnWky_QMuM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1610343412,
+          "mode": "list",
+          "cachedResultName": "FAQ's Gaming Section",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1daVf0fLYf0GgOWYB9z_BxbiCv-kggvkPtNnWky_QMuM/edit#gid=1610343412"
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -1360,
+        1488
+      ],
+      "id": "1e3c7d26-c904-4173-8230-14fe312e287f",
+      "name": "FAQ's Gaming Section"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use for technical specs of P30 Mini and LumiBeam projectors. Includes details on screen size support (30–120 inches), resolution (1080p/4K support), and app compatibility (Netflix/YouTube). DO NOT use for product prices or listings - use \"products\" tool for that.",
+        "documentId": {
+          "__rl": true,
+          "value": "10DEMrlo_i5tEjK0oiflNIyckHM7_nDIodQajBD1RVos",
+          "mode": "list",
+          "cachedResultName": "hypermartz FAQ's Projectors",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10DEMrlo_i5tEjK0oiflNIyckHM7_nDIodQajBD1RVos/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 683719321,
+          "mode": "list",
+          "cachedResultName": "FAQ's Projectors",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10DEMrlo_i5tEjK0oiflNIyckHM7_nDIodQajBD1RVos/edit#gid=683719321"
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -1216,
+        1488
+      ],
+      "id": "7d1d96c3-72ab-4abe-925a-8c021da7b547",
+      "name": "FAQ's Projectors"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use for operational questions about the 640 and CM810 machines. Covers counting speed (1,000+ notes/min), detection technology (UV/MG/IR), and hopper capacity. DO NOT use for product prices or listings - use \"products\" tool for that.",
+        "documentId": {
+          "__rl": true,
+          "value": "18b7aBSEFSDIPPVkagOf1vJk8sQXGrldeiAJCWrnc8Mk",
+          "mode": "list",
+          "cachedResultName": "hypermartz FAQ's Cash Counters",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18b7aBSEFSDIPPVkagOf1vJk8sQXGrldeiAJCWrnc8Mk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1360382030,
+          "mode": "list",
+          "cachedResultName": "FAQ's Cash Counters",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18b7aBSEFSDIPPVkagOf1vJk8sQXGrldeiAJCWrnc8Mk/edit#gid=1360382030"
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -1088,
+        1504
+      ],
+      "id": "978fc65a-5a44-465d-927c-c3f318d32324",
+      "name": "FAQ's Cash Counters"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use for specifications of Extension Cables and HDTV/HDMI cables. Includes info on cable lengths (10ft/1.5m-20m), material quality (100% copper), and device compatibility. DO NOT use for product prices or listings - use \"products\" tool for that.",
+        "documentId": {
+          "__rl": true,
+          "value": "1sIK-XxnUhaoDuJvBh3kDdipbmcKzlNtVlpnG9rPLTw4",
+          "mode": "list",
+          "cachedResultName": "hypermartz FAQ's Accessories",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sIK-XxnUhaoDuJvBh3kDdipbmcKzlNtVlpnG9rPLTw4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1041663882,
+          "mode": "list",
+          "cachedResultName": "FAQ's Accessories",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sIK-XxnUhaoDuJvBh3kDdipbmcKzlNtVlpnG9rPLTw4/edit#gid=1041663882"
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -960,
+        1504
+      ],
+      "id": "b615d030-cc3f-4dc2-bdd7-45f7bd24ee7c",
+      "name": "FAQ's Accessories"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use for questions about Cash on Delivery (COD). Covers COD availability, charges, delivery confirmation calls, parcel checking, high-value orders, prepayment benefits (5% discount), and refund policy. DO NOT use for product prices or listings - use \"products\" tool for that.",
+        "documentId": {
+          "__rl": true,
+          "value": "1n3xvjRZzRPhFdkS535DQqP3wARcVcfgkgF0yScFBGOU",
+          "mode": "list",
+          "cachedResultName": "hypermartz COD FAQ's",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n3xvjRZzRPhFdkS535DQqP3wARcVcfgkgF0yScFBGOU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1208528320,
+          "mode": "list",
+          "cachedResultName": "COD FAQ's",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n3xvjRZzRPhFdkS535DQqP3wARcVcfgkgF0yScFBGOU/edit#gid=1208528320"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -1088,
+        1104
+      ],
+      "id": "0edacbc7-d8f9-4884-ad12-2828ebf31f56",
+      "name": "FAQ'S COD"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Audio": {
+      "main": [
+        [
+          {
+            "node": "Download Audio1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Audio1": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PRODUCTS SUBMENU BUTTONS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "WARRANTY INFORMATION BUTTONS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FAQs CATEGORY SELECTION",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "MORE PRODUCTS SUBMENU",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "MORE FAQs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "welcome message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GENERIC RESPONSE WITH AI OUTPUT + BACK BUTTON",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "transfer_to_support": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "update status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Status": {
+      "main": [
+        [
+          {
+            "node": "Switch3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch3": {
+      "main": [
+        [
+          {
+            "node": "Switch(Text and Audio)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "user status append row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "Switch(Text and Audio)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "update status1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch(Text and Audio)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch(Text and Audio)": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "products": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "warranty and return policy": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ's Gaming Section": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ's Projectors": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ's Cash Counters": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ's Accessories": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ'S COD": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "db077c09-01a7-49d4-beae-cd402d6cf250",
+  "activeVersionId": null,
+  "versionCounter": 5,
+  "triggerCount": 0,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-05-30T08:00:06.994Z",
+      "createdAt": "2026-05-30T08:00:06.994Z",
+      "role": "workflow:owner",
+      "workflowId": "Kh3sePG5m6igHI4n",
+      "projectId": "ml4y4dQWNzxnwMiX",
+      "project": {
+        "updatedAt": "2026-05-30T08:09:18.560Z",
+        "createdAt": "2026-05-29T07:55:14.084Z",
+        "id": "ml4y4dQWNzxnwMiX",
+        "name": "Anas Iqbal <devsol.pk@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "86537309-eed6-4855-ab60-e869a9d54ccb"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": null,
+    "description": null
+  }
+}

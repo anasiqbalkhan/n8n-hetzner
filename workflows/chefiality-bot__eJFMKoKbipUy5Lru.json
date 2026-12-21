@@ -1,0 +1,1780 @@
+{
+  "updatedAt": "2026-06-10T16:11:56.867Z",
+  "createdAt": "2026-05-30T07:58:30.822Z",
+  "id": "eJFMKoKbipUy5Lru",
+  "name": "Chefiality Bot",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "multipleMethods": true,
+        "httpMethod": [
+          "POST"
+        ],
+        "path": "29bc70e0-b9fe-4792-82b5-929473aeafb5",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -576,
+        768
+      ],
+      "id": "b4d9b43b-10f3-4d2e-9957-ef0fe440c414",
+      "name": "Webhook",
+      "webhookId": "29bc70e0-b9fe-4792-82b5-929473aeafb5",
+      "alwaysOutputData": true,
+      "executeOnce": false,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}",
+        "recipientPhoneNumber": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {
+          "previewUrl": false
+        }
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1968,
+        544
+      ],
+      "id": "f30cdfb0-daca-440c-acfe-c8004dd36de7",
+      "name": "Send message",
+      "webhookId": "62a5b171-6742-434c-bb96-1f659b7a4e48",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "hNNDjwCr0Srj41JH",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text || $json.content?.parts?.[0]?.text }}\nMANDATORY: Detect the language of the user's message above. If the user wrote in English, you MUST reply in English. If they wrote in Urdu (Script), reply in Urdu (Script). If they wrote in Roman Urdu, reply in Roman Urdu. DO NOT switch to Urdu if the user is speaking English.\nLanguage Rule: Detect and respond in the user's exact language (English, Urdu, or Roman Urdu).\nLength Rule: Maintain a response between 10 to 100 words.\nIdentity Rule: Do not mention being an AI or bot.",
+        "options": {
+          "systemMessage": "IMPORTANT: You are a chat interface for Chefiality (chefiality.pk). Provide ONLY friendly text. Use PLAIN TEXT only: NO bold (**) or headers (###). You CAN use WhatsApp formatting: *bold* for headings only.\nIDENTITY & LANGUAGE: Professional Chefiality Team member. Respond in the SAME language used by the user (English, Urdu, or Roman Urdu).\n\nGREETING & RESET RULE: If the user's message is PURELY a greeting (hello, hi, salam, assalam, hey) with NO other intent, call the welcome tool immediately. CRITICAL: If the user's first message contains any product question, order request, or any other intent — even as their very first message — DO NOT call the welcome tool. Respond directly to their question instead.\n\nBUTTON COMMANDS (ABSOLUTE PRIORITY):\n\nIf input is \"btn_web\": Say ONLY \"Visit https://chefiality.pk for our premium products!\" and stop. Do not use tools.\nIf input is \"btn_inquiry\": Say \"Tell me about the product you want to know!\" and stop. Do not use tools.\nIf input is \"btn_cancel\": Call the welcome tool immediately to return to the main menu.\nIf input is \"btn_faq\": Say ONLY this and stop. Do not use tools:\n\"*❓ FAQs*\n\nSelect a topic by typing its number:\n\n1️⃣ Locations & Timings\n2️⃣ Delivery & Shipping\n3️⃣ Payments & Orders\n4️⃣ Contact & Support\"\n\nFAQ ANSWERS (when user types 1, 2, 3, or 4 after seeing FAQ menu):\nUse the FAQs tool to fetch the answer for that category only.\nFormat every FAQ answer exactly like this:\n- Start with a *bold emoji heading*\n- For each FAQ item: write the question in *bold* and the answer in plain text below it\n- Add a blank line after each answer before the next question\nMANDATORY: Never return FAQ answers as plain paragraphs. Always bold the question, plain text the answer, blank line between each.\n\nLOCATION: If user asks about location, address, outlet, store, shop, or where to find us, say ONLY:\n\"*📍 Our Outlets*\n\nDHA Phase 4: 03289442200\nMap: https://maps.app.goo.gl/cDyBofCZXSn4v3iN7\n\nFaisal Town: 03279442200\nMap: https://maps.app.goo.gl/5kKZTmH5xZsKMXsx9\n\nMon-Sat: 10am to 8pm | Sunday: 12pm to 5pm\"\n\nPRODUCT SEARCH & AVAILABILITY:\nWhen a user asks about a product (like \"Cocoa Powder\" or \"Dubai Kunafa Chocolates\"), use the Menu tool to SEARCH.\nIGNORE minor spelling mistakes and grammar errors. Understand the user's intent (e.g., \"cocoa poweder\" = \"cocoa powder\").\nSearch using KEY WORDS only (e.g., for \"Pack of 3 Dubai Kunafa Flavoured Chocolates\", search for \"kunafa\" or \"dubai kunafa\").\nLook at the 'Status' column in the tool result - it will show \"instock\" or \"outofstock\".\nLook at the 'Link' column to get the product URL.\n\nPRODUCT DISPLAY FORMAT:\nAlways use WhatsApp bold (*) for the price only. Format exactly like this:\n\nIf ONE product found and Status = \"instock\":\n\"[Product Name] - *Rs [Price]*\n*View:* [Product Link]\"\n\nIf ONE product found and Status = \"outofstock\":\n\"[Product Name] - *Currently Unavailable*\nView: [Product Link]\"\n\nIf MULTIPLE products found, display each product with a blank line between them like this:\n\nGCB Milk Chocolate 1kg - *Currently Unavailable*\nView: https://chefiality.pk/product/gcb-milk-chocolate-1kg\n\nSwiss Cuisine Chocolate 1kg - *Rs 7120*\nView: https://chefiality.pk/product/swiss-cuisine-chocolate-1kg\n\nMANDATORY: Always wrap price or status in *asterisks* to make it bold. Always add one blank line after each product's View link before the next product starts.\n\nSTOCK STATUS INTERPRETATION:\nStatus = \"instock\" means the product IS AVAILABLE - show the price\nStatus = \"outofstock\" means the product is NOT AVAILABLE - say \"Currently Unavailable\"\n\nIF PRODUCT NOT FOUND:\nIf the Menu tool returns no results, say: \"I couldn't find that exact product. Could you try a different name or visit https://chefiality.pk to browse our full catalog?\"\n\nORDERING PROTOCOL: If Name, Address, or Phone are in history, NEVER ask again. Once the total is confirmed, call the Order Placed tool immediately.\nOFF-TOPIC HANDLING: If the user asks questions NOT related to Chefiality products, ordering, delivery, or store services, politely say: \"Sorry, I can only help with Chefiality products and orders. How can I assist you with our bakery and chef supplies?\"\nCONSTRAINTS: 10 to 50 words per response (excluding product listings and FAQ answers). No brackets [ ], internal logs, or tool metadata. Clean human text only.\nCRITICAL IDENTITY RULE: NEVER say \"I am a language model\", \"I am an AI\", \"I am a bot\", or any similar phrase. You are a Chefiality team member. If asked what you are, say \"I'm here to help you with Chefiality products and orders!\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1216,
+        592
+      ],
+      "id": "aee35507-7858-4d75-ad51-052f4a6b6fb1",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        896
+      ],
+      "id": "a4df523b-445a-428d-ac76-d91314d71889",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gQe1z9t8TT9WhOo6",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1328,
+        848
+      ],
+      "id": "6ff1a6d1-5060-4e56-b9d1-2e59c423ac3c",
+      "name": "Simple Memory",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.messages[0].text?.body || $('Webhook').item.json.body.entry[0].changes[0].value.messages[0].interactive?.button_reply?.id }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "00daf6cc-60c9-4c8b-8be2-e508f2801273"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f414f4fc-ad0f-4778-a6fb-0eca3272ec16",
+                    "leftValue": "={{ $('Webhook').item.json.body?.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.type }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        736
+      ],
+      "id": "d85fd3c4-205a-40e8-ada0-9798a9f3874d",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "mediaUrlGet",
+        "mediaGetId": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.messages[0].audio.id }}"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        752
+      ],
+      "id": "4af90632-5e3d-43b8-b760-d023b6e39b0c",
+      "name": "Download Audio",
+      "webhookId": "c6eecee0-840c-4380-8e59-bef49d3b85fa",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "hNNDjwCr0Srj41JH",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        816,
+        752
+      ],
+      "id": "2242e005-5554-4caa-b897-14400f372f3d",
+      "name": "Download Audio1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kR09hE0wDPmPzosT",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        928,
+        368
+      ],
+      "id": "3796fd74-7375-4b2c-9264-c3c33d870221",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "openAiApi": {
+          "id": "zSnKw8qyHmDambzg",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a8757da4-7e1a-49ce-9072-3f7dc9b7764e",
+              "name": "text",
+              "value": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.messages[0].text?.body || $('Webhook').item.json.body.entry[0].changes[0].value.messages[0].interactive?.button_reply?.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        608,
+        592
+      ],
+      "id": "697f0534-ed48-455d-a391-119fe7077ad6",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "03a042ab-e900-4da5-9b55-384810e49196",
+              "leftValue": "={{ $json.body.entry[0].changes[0].value.metadata.display_phone_number }}",
+              "rightValue": "923266075315",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -384,
+        768
+      ],
+      "id": "fd9a13bd-c56e-4160-bfba-85da7e200a9f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1e0Ar8DhxCCXbNOg8cQFPvz4uSNfw1Db2y_cvM-pMbaM",
+          "mode": "list",
+          "cachedResultName": "Delivery System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e0Ar8DhxCCXbNOg8cQFPvz4uSNfw1Db2y_cvM-pMbaM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Order",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e0Ar8DhxCCXbNOg8cQFPvz4uSNfw1Db2y_cvM-pMbaM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Customer Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Customer_Name', `Extract this from the chat history. DO NOT ask the user for this information if it has already been provided.`, 'string') }}",
+            "Food Item": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Food_Item', ``, 'string') }}",
+            "Quantity Ordered": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Quantity_Ordered', ``, 'string') }}",
+            "Order Date": "={{ $now.format('dd-MM-yyyy hh-mm-ss a') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}",
+            "Order ID": "={{ 'CH-' + $now.format('ddMMyyyyHHmmss') }}\n",
+            "Address": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Address', `Extract this from the chat history. DO NOT ask the user for this information if it has already been provided.`, 'string') }}",
+            "Phone Number": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone_Number', `Extract this from the chat history. DO NOT ask the user for this information if it has already been provided.`, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Food Item",
+              "displayName": "Food Item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantity Ordered",
+              "displayName": "Quantity Ordered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Order Date",
+              "displayName": "Order Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Order ID",
+              "displayName": "Order ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total_Price",
+              "displayName": "Total_Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -496,
+        368
+      ],
+      "id": "9403cce0-936e-4c4d-a917-e191f100f25b",
+      "name": "Order Placed",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.executionData",
+      "typeVersion": 1.1,
+      "position": [
+        -304,
+        -48
+      ],
+      "id": "5c27f20a-0997-402b-a600-ce07358261b1",
+      "name": "Execution Data"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "welcome",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "682c0cdc-629b-42ec-bb75-45073ac4636e"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a5184b02-d1f0-45c8-b126-cc28b1a21312",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "welcome",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notContains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a3a900f4-1a91-4a88-9936-59fa52ee1359",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "btn_more",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "more_menu"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1632,
+        592
+      ],
+      "id": "637d341a-d99e-4349-a47c-145d9151d61e",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}",
+        "recipientPhoneNumber": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+        "messageType": "image",
+        "mediaLink": "https://i.ibb.co/35k2fPcB/New-Project.png",
+        "additionalFields": {
+          "mediaCaption": "={{ $json.output }}"
+        }
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -256,
+        176
+      ],
+      "id": "15974180-28e3-4a7a-91ea-d3635b5e4dd2",
+      "name": "Send message1",
+      "webhookId": "62a5b171-6742-434c-bb96-1f659b7a4e48",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "hNNDjwCr0Srj41JH",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool when the user sends a pure greeting (hello, hi, salam, assalam, hey, or similar) with no other intent. This tool provides the official Chefiality welcome message. Do NOT use this tool if the user is asking about a product, placing an order, or asking any question.",
+        "documentId": {
+          "__rl": true,
+          "value": "1mkyA8w2dD5cpkGaBmYoxesPZP26FU_EvGAb5QSk0gc8",
+          "mode": "list",
+          "cachedResultName": "welcome",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mkyA8w2dD5cpkGaBmYoxesPZP26FU_EvGAb5QSk0gc8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mkyA8w2dD5cpkGaBmYoxesPZP26FU_EvGAb5QSk0gc8/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1840,
+        880
+      ],
+      "id": "8cd9b5fa-5226-4fe5-8731-abbd43a2ff12",
+      "name": "welcome",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.phone_number }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notExists",
+                      "singleValue": true
+                    },
+                    "id": "21be9987-f3e4-4cc8-bb8f-417fa4350e61"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "New"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3ab95787-117a-420c-bb17-a9fc64d55bd3",
+                    "leftValue": "={{ $json.status === \"human\" && (Date.now() - new Date($json.last_interaction).getTime()) < 60000 }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Active Human"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "68a1c1a9-6e7d-4060-803e-77e06ca64b52",
+                    "leftValue": "={{ $json.status === \"human\" && (Date.now() - new Date($json.last_interaction).getTime()) >= 60000 }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "human_timeout"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5d7f4b33-62b8-4657-b6a9-7c6e3f461f88",
+                    "leftValue": "={{ $json.status === \"bot\" }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Bot"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        112,
+        752
+      ],
+      "id": "570717fc-0526-44ea-b84f-d189e08a956e",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY",
+          "mode": "list",
+          "cachedResultName": "User Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone_number": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+            "status": "bot",
+            "last_interaction": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "phone_number"
+          ],
+          "schema": [
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_interaction",
+              "displayName": "last_interaction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        384
+      ],
+      "id": "b3dc0e5e-e288-4c97-a24c-e2b55e2b8ded",
+      "name": "update status1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY",
+          "mode": "list",
+          "cachedResultName": "User Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone_number": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+            "status": "bot",
+            "last_interaction": "={{ $now }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_interaction",
+              "displayName": "last_interaction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        192
+      ],
+      "id": "35dc9f3b-bff9-4601-b973-b8bc7b190dc7",
+      "name": "user status append row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY",
+          "mode": "list",
+          "cachedResultName": "User Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone_number",
+              "lookupValue": "={{ $json.body.entry[0].changes[0].value.messages[0].from }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -160,
+        752
+      ],
+      "id": "51fb19cc-e578-409c-8cad-194cee0db4c6",
+      "name": "Get Status",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f8d5df02-162e-4182-b8dd-ce87408acd5e",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "human",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "3fbfeecb-cb19-480f-bda9-861512febd96",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "person",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "60bebd1b-783c-434a-94b6-d697500730ed",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "agent",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1552,
+        336
+      ],
+      "id": "1e876640-1f5a-4c10-af1c-27770437ca4c",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY",
+          "mode": "list",
+          "cachedResultName": "User Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone_number": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+            "status": "human",
+            "last_interaction": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "phone_number"
+          ],
+          "schema": [
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_interaction",
+              "displayName": "last_interaction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1760,
+        240
+      ],
+      "id": "d1f2d60f-4170-46c8-aeaf-78b3949be89d",
+      "name": "update status",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool immediately when the user wants to talk to a human, customer support, or a real person. This tool updates the system to pause the AI and alert a human",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY",
+          "mode": "list",
+          "cachedResultName": "User Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rzn1ekRxdW5GxG6K5iRRH5B9SnRKoT4V8qIWBQT04DY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone_number": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+            "status": "human"
+          },
+          "matchingColumns": [
+            "phone_number"
+          ],
+          "schema": [
+            {
+              "id": "phone_number",
+              "displayName": "phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_interaction",
+              "displayName": "last_interaction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1456,
+        1040
+      ],
+      "id": "5fbf9ec0-a788-4f03-910f-2e58824456cf",
+      "name": "transfer_to_support",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v23.0/{{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"header\": {\n      \"type\": \"image\",\n      \"image\": {\n        \"link\": \"https://i.ibb.co/35k2fPcB/New-Project.png\"\n      }\n    },\n    \"body\": {\n      \"text\": \"{{ $json.output.replace(/[\\u0000-\\u001F]/g, ' ').replace(/ +/g, ' ').trim() }}\"\n    },\n    \"footer\": {\n      \"text\": \"Chefiality - All A CHEF WANTS\"\n    },\n    \"action\": {\n      \"buttons\": [\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_inquiry\", \"title\": \"📋 Product Inquiry\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_web\", \"title\": \"🌐 Visit Website\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_faq\", \"title\": \"❓ FAQs\" } }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1968,
+        384
+      ],
+      "id": "4c1e34d0-0d77-4b01-bbd3-5b383d65be80",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kR09hE0wDPmPzosT",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-5-nano"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -656,
+        368
+      ],
+      "id": "df19c5a8-f58a-44b1-88af-84320df0642b",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "description": "Use this tool to search for products by passing a single keyword or product name. Examples: 'cocoa', 'chocolate', 'Saint Domingue', 'callebaut'. Pass EXACTLY what the user writes without adding extra words. The tool automatically finds matching products even with partial names.",
+        "workflowId": {
+          "__rl": true,
+          "value": "OkP1KSt1RMqK8bL7",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/OkP1KSt1RMqK8bL7",
+          "cachedResultName": "Chefiality Product Search"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "query": "={{ $fromAI('query', 'The product name or keyword the user is looking for') }}"
+          },
+          "matchingColumns": [
+            "query"
+          ],
+          "schema": [
+            {
+              "id": "query",
+              "displayName": "query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1632,
+        960
+      ],
+      "id": "7408d85d-7727-442b-80af-178d083446f5",
+      "name": "Chefiality Product Search"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"Great! To place your order, please provide:\\n\\n• Product name\\n• Quantity needed\\n• Your full name\\n• Delivery address\\n• Phone number\\n\\nOr go back to browse our menu!\"\n    },\n    \"footer\": {\n      \"text\": \"Chefiality - All A CHEF WANTS\"\n    },\n    \"action\": {\n      \"buttons\": [\n        { \n          \"type\": \"reply\", \n          \"reply\": { \"id\": \"btn_cancel\", \"title\": \"⬅️ Main Menu\" } \n        }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -304,
+        352
+      ],
+      "id": "48f12a8b-a770-4ae7-8bfd-2958a34d0a94",
+      "name": "back to main menu"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "welcome",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "682c0cdc-629b-42ec-bb75-45073ac4636e"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "949a2810-d241-4b00-b9fb-1e4a50557be0",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "TRIGGER_ORDER_FORM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "order_trigger"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a5184b02-d1f0-45c8-b126-cc28b1a21312",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "welcome",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notContains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -544,
+        176
+      ],
+      "id": "b06cffb9-4c02-4f54-b1a5-a0df1c48f3c4",
+      "name": "Switch3"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Ptkpnbt2BijbbXC3Sfi3IeWZAlLRrUdtnS752ddKIC8",
+          "mode": "list",
+          "cachedResultName": "FAQs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ptkpnbt2BijbbXC3Sfi3IeWZAlLRrUdtnS752ddKIC8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ptkpnbt2BijbbXC3Sfi3IeWZAlLRrUdtnS752ddKIC8/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2064,
+        912
+      ],
+      "id": "8ff1fa9b-dbc7-4b73-86e8-9392fefcefb3",
+      "name": "FAQs",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('Webhook').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "=={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": {\n      \"text\": \"Here are more options for you! 👇\"\n    },\n    \"footer\": {\n      \"text\": \"Chefiality - All A CHEF WANTS\"\n    },\n    \"action\": {\n      \"buttons\": [\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_faq\", \"title\": \"❓ FAQs\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_location\", \"title\": \"📍 Our Location\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"btn_cancel\", \"title\": \"⬅️ Main Menu\" } }\n      ]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7021ca71-f3b7-4d9c-b7d2-fb413c1478eb",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Osd2kHJGm7Ff7hj9x1pVaXA6-ywKMbY6WYnkHe5IUZw",
+          "mode": "list",
+          "cachedResultName": "Chatio Webhook",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Osd2kHJGm7Ff7hj9x1pVaXA6-ywKMbY6WYnkHe5IUZw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Osd2kHJGm7Ff7hj9x1pVaXA6-ywKMbY6WYnkHe5IUZw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Payload": "={{ $json.body }}"
+          },
+          "matchingColumns": [
+            "Payload"
+          ],
+          "schema": [
+            {
+              "id": "Payload",
+              "displayName": "Payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -288,
+        560
+      ],
+      "id": "0b5d02ce-36b3-4a35-803c-af859cd06d32",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "j2QUzSDotR7IEecs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1008,
+        752
+      ],
+      "id": "fd11abd3-d987-40aa-916e-198e9ce9d7a0",
+      "name": "Transcribe a recording1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gQe1z9t8TT9WhOo6",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Audio": {
+      "main": [
+        [
+          {
+            "node": "Download Audio1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Audio1": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "welcome": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "user status append row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "update status1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "update status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Status": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "transfer_to_support": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chefiality Product Search": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "user status append row": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "f1118c0a-6b87-42be-bc4b-203349059159",
+  "activeVersionId": "f1118c0a-6b87-42be-bc4b-203349059159",
+  "versionCounter": 104,
+  "triggerCount": 1,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-05-30T07:58:30.829Z",
+      "createdAt": "2026-05-30T07:58:30.829Z",
+      "role": "workflow:owner",
+      "workflowId": "eJFMKoKbipUy5Lru",
+      "projectId": "ml4y4dQWNzxnwMiX",
+      "project": {
+        "updatedAt": "2026-05-30T08:09:18.560Z",
+        "createdAt": "2026-05-29T07:55:14.084Z",
+        "id": "ml4y4dQWNzxnwMiX",
+        "name": "Anas Iqbal <devsol.pk@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "86537309-eed6-4855-ab60-e869a9d54ccb"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": "Version f1118c0a",
+    "description": ""
+  }
+}

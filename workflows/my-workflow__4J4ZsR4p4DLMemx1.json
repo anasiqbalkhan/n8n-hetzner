@@ -1,0 +1,604 @@
+{
+  "updatedAt": "2026-06-08T19:21:11.914Z",
+  "createdAt": "2026-06-08T19:21:11.914Z",
+  "id": "4J4ZsR4p4DLMemx1",
+  "name": "My workflow",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "02183384-05f8-4446-b5f9-9ae03728f5cd",
+      "name": "cleanAnswer",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3024,
+        864
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {},
+      "id": "530e9e7d-6c80-4422-80cf-410a0bafc9c0",
+      "name": "24-hour window check",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2576,
+        960
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {},
+      "id": "de7c2c27-3041-4cda-94cc-840696496a57",
+      "name": "Send Pre-approved Template Message to Reopen the Conversation",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        3024,
+        1072
+      ],
+      "webhookId": "71148dcf-b58a-4da6-8270-197ae441c6fb",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {},
+      "id": "8894bf36-84ed-4d71-ac50-e4785c11e02c",
+      "name": "Send AI Agent's Answer",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        3248,
+        864
+      ],
+      "webhookId": "07f407e6-7340-4326-89d2-d013119b6e43",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": ""
+      },
+      "id": "0c0005f1-4d0e-4066-ade2-6c4de6c669be",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "6ebd9476-3983-40f0-b4a9-627b9cca473e",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        1408,
+        1184
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "3f74b161-9d2e-4a52-9074-a88cbf7b1b6a",
+      "name": "Date & Time",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        2144,
+        960
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {},
+      "id": "595b5c8f-a9df-450c-8ee9-9718ed2e3f00",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        1520,
+        1184
+      ],
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {
+        "pineconeIndex": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "id": "74c4bffd-7670-40f6-b0e4-64c322823756",
+      "name": "Pinecone Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "position": [
+        1536,
+        1392
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {},
+      "id": "b849421a-6157-49d1-a299-e407c84a95f4",
+      "name": "Embeddings Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "position": [
+        1632,
+        1584
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "8cfcc0cd-6cc1-4bb2-8f5e-774634f59427",
+      "name": "Google Gemini Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        1840,
+        1392
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "c2423d09-f58f-4ece-b71d-b0d0d02670fb",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "maxTries": 5,
+      "position": [
+        1536,
+        960
+      ],
+      "retryOnFail": false,
+      "typeVersion": 1.7,
+      "alwaysOutputData": true,
+      "waitBetweenTries": null
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "2999f5c2-fe67-4219-917b-f0d1c93a76e0",
+      "name": "reservations",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "position": [
+        1936,
+        1184
+      ],
+      "typeVersion": 4.6
+    },
+    {
+      "parameters": {},
+      "id": "2680120d-6d2b-4d66-bf35-228cd98d36a3",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        704,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "id": "5d1e9e7b-8235-4eff-ae4e-5295d9ad4476",
+      "name": "Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        912,
+        240
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "90f24f6b-4639-4d83-aa1a-88d881cf9873",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "position": [
+        1248,
+        480
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "d735b198-da71-432f-b219-5f505e227f8b",
+      "name": "Recursive Character Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "position": [
+        1328,
+        672
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "pineconeIndex": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "id": "f4c74c42-96e1-4138-a289-357025896fad",
+      "name": "Pinecone Vector Store1",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "position": [
+        1152,
+        240
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {},
+      "id": "54332cfd-8ed9-485e-89ed-c250ff5dde94",
+      "name": "Embeddings Google Gemini1",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "position": [
+        1120,
+        464
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": ""
+      },
+      "id": "2d663a1b-cc7c-4554-bdbd-614444ea2c36",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        624,
+        160
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": ""
+      },
+      "id": "3523cb1b-6b49-4665-aeae-47e80aacaaa2",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1056,
+        816
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "65e65e0e-fde7-485a-b0be-f09de462783d",
+      "name": "whatsapp trigger",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "position": [
+        1168,
+        960
+      ],
+      "webhookId": "c7652686-708a-4616-9040-b34307e21693",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          }
+        },
+        "options": {}
+      },
+      "id": "8d5dc11b-8092-4b63-b091-47b08ca59cf2",
+      "name": "Check 24-Hour Follow-Up",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2800,
+        1008
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {},
+      "id": "4d2ae2d8-bf91-4e74-b004-173c0300be35",
+      "name": "Pinecone Vector Search",
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "position": [
+        1648,
+        1184
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "1d913408-0b97-460e-a4ae-150e5d6de3d2",
+      "name": "conversations log",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2368,
+        960
+      ],
+      "typeVersion": 4.6
+    }
+  ],
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date & Time": {
+      "main": [
+        [
+          {
+            "node": "conversations log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cleanAnswer": {
+      "main": [
+        [
+          {
+            "node": "Send AI Agent's Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "reservations": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "whatsapp trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "conversations log": {
+      "main": [
+        [
+          {
+            "node": "24-hour window check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "24-hour window check": {
+      "main": [
+        [
+          {
+            "node": "Check 24-Hour Follow-Up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store": {
+      "ai_vectorStore": [
+        [
+          {
+            "node": "Pinecone Vector Search",
+            "type": "ai_vectorStore",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Search": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check 24-Hour Follow-Up": {
+      "main": [
+        [
+          {
+            "node": "cleanAnswer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Pre-approved Template Message to Reopen the Conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Pinecone Vector Search",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "meta": null,
+  "pinData": {},
+  "versionId": "0428e4f4-2fbc-464b-82fe-bd0dd42233af",
+  "activeVersionId": null,
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-06-08T19:21:11.935Z",
+      "createdAt": "2026-06-08T19:21:11.935Z",
+      "role": "workflow:owner",
+      "workflowId": "4J4ZsR4p4DLMemx1",
+      "projectId": "ml4y4dQWNzxnwMiX",
+      "project": {
+        "updatedAt": "2026-05-30T08:09:18.560Z",
+        "createdAt": "2026-05-29T07:55:14.084Z",
+        "id": "ml4y4dQWNzxnwMiX",
+        "name": "Anas Iqbal <devsol.pk@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "86537309-eed6-4855-ab60-e869a9d54ccb"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": null,
+    "description": null
+  }
+}

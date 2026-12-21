@@ -1,0 +1,654 @@
+{
+  "updatedAt": "2026-10-10T07:42:34.044Z",
+  "createdAt": "2026-05-29T08:05:28.858Z",
+  "id": "ffMz1x6IusLSePXs",
+  "name": "Ismag - Anas",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "multipleMethods": true,
+        "httpMethod": [
+          "POST"
+        ],
+        "path": "3e65fded-b8cb-4a55-8a5b-4416989975f7",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1104,
+        -160
+      ],
+      "id": "f9f62b6b-6f3d-4ee9-ae0d-1eda51f7f5a9",
+      "name": "Webhook",
+      "webhookId": "3e65fded-b8cb-4a55-8a5b-4416989975f7",
+      "alwaysOutputData": true,
+      "executeOnce": false,
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "9417a660-7ac8-4464-a522-70c1f8f9d81b",
+                    "leftValue": "={{ $json.body.entry[0].changes[0].value.metadata.display_phone_number }}",
+                    "rightValue": "923266075315",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Talkio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "742cc63f-151c-4ea4-be3c-6253b0494ad5",
+                    "leftValue": "={{ $json.body.entry[0].changes[0].value.metadata.display_phone_number }}",
+                    "rightValue": "923713810249",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Fear"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "462fd6dd-dea5-46e8-8630-0f5327bace35",
+                    "leftValue": "={{ $json.body.entry[0].changes[0].value.metadata.display_phone_number }}",
+                    "rightValue": "15554599568",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Rocket Courier"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1c7a63ac-3fab-4f8c-b368-9c1ba02a1303",
+                    "leftValue": "={{ $json.body.entry[0].changes[0].value.metadata.display_phone_number }}",
+                    "rightValue": "923117055503",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Salezpk"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -736,
+        16
+      ],
+      "id": "ba2374cd-4c6f-4aff-a76d-bda9b074371f",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-hetzner.devsol.org/webhook/29bc70e0-b9fe-4792-82b5-929473aeafb5",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        256,
+        -32
+      ],
+      "id": "ca08963c-892b-4fd1-8ef4-fc79d034f8c8",
+      "name": "Webhook -> Talkio"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wat.devsol.org/api/webhook",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        560,
+        128
+      ],
+      "id": "dab3f802-9bc6-40c1-8b67-e666fa09042b",
+      "name": "Webhook -> Watix"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-digitalocean.devsol.org/webhook/23ce71c5-80f1-427e-891c-43d9f5f7eaf1",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        816,
+        128
+      ],
+      "id": "e8aa4aff-f67a-4f0b-8367-e6b96392f60d",
+      "name": "Webhook -> Chefiality"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-digitalocean.devsol.org/webhook/413590a3-8bd9-4783-b02e-3779c3f2358b",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        512,
+        -64
+      ],
+      "id": "ea3fd091-e027-469c-81ff-acaa8892bec2",
+      "name": "Webhook -> Hypermatz"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-digitalocean.devsol.org/webhook/9c166c2c-33ed-4bf6-81ad-aedca210c214",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        544,
+        -416
+      ],
+      "id": "998b91e1-2424-49aa-9089-82e353f70e00",
+      "name": "Webhook -> Sample Bot"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://fear-whatsapp-ai.ma0112733.workers.dev/webhook",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -400,
+        32
+      ],
+      "id": "2c6c2825-497e-4a0b-bcd5-7455fe634b0a",
+      "name": "Webhook -> Fear"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c6f0cd89-ac4e-4bee-b740-a11006499eff",
+              "leftValue": "={{ $json.body.entry[0].changes[0].value.statuses[0].status }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -736,
+        -160
+      ],
+      "id": "846e91f2-63e6-4a53-a1ec-07cb8b46b0c3",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://watix-app.watix.org/whatsapp/webhook-failed.php",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -464,
+        -176
+      ],
+      "id": "c047344c-8d77-4d57-9e13-951e38546f4d",
+      "name": "Watix Failed Message"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://wacloud-pk-app.hexon.app/whatsapp/webhook-failed.php",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -464,
+        -336
+      ],
+      "id": "8be2677e-5968-43bf-86db-5e6ec79f2455",
+      "name": "Wacloud - Failed"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://crm.watix.org/api/webhook",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -736,
+        -336
+      ],
+      "id": "d80e526b-f2cf-4458-8950-04ac83b0b1a0",
+      "name": "Watix CRM"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-hetzner.devsol.org/webhook-test/213d29a5-420a-4a0b-b0d2-9716909604e4",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        832,
+        -64
+      ],
+      "id": "67bc707c-7669-4191-a6fb-8e9057fca884",
+      "name": "Webhook -> Chatio Test"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://crm.watix.org/api/webhook",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        688,
+        -256
+      ],
+      "id": "2184ad31-937b-4cd6-8e75-92402c17c760",
+      "name": "Watix CRM1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.backend.oshidropship.com/whatsapp/webhook",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -688,
+        320
+      ],
+      "id": "682a41ef-a895-4869-8032-7a0743e1b938",
+      "name": "Webhook -> Oshi"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://n8n-hetzner.devsol.org/webhook/213d29a5-420a-4a0b-b0d2-9716909604e4",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        400,
+        -272
+      ],
+      "id": "f5384557-7546-4501-8a0b-8c60372cb6ad",
+      "name": "Webhook -> Chefiality1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://salez.pk/webhooks/whatsapp/third-party",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Webhook-Key",
+              "value": "REDACTED - re-enter in n8n"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -224,
+        432
+      ],
+      "id": "0e185f2d-dae6-4957-886b-0bd126c2903f",
+      "name": "Webhook -> Salez PK"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.aseero.com/api/webhook/test",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        160,
+        512
+      ],
+      "id": "b6fdc7ef-2631-446d-9800-0f41d585ff72",
+      "name": "Webhook -> Oshi2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://oshi.orderalerts.org/webhook",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        464,
+        672
+      ],
+      "id": "0efe55ef-9816-40b4-b6d4-41d39818b970",
+      "name": "Webhook -> Oshi3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.rocketcourier.pk/whatsapp/webhook",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('Webhook').item.json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -208,
+        208
+      ],
+      "id": "171fe73a-eecb-4798-9c96-1303ead31b00",
+      "name": "Webhook -> Rocket Courier"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ca4194b5-2fe3-40db-8e2f-54c1932bafd0",
+              "leftValue": "={{ $json.body.entry[0].changes[0].value.metadata.display_phone_number }}",
+              "rightValue": "923111322365",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -880,
+        336
+      ],
+      "id": "da15fc9f-6407-45b1-9357-27efe188b61f",
+      "name": "Oshi"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Watix CRM",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Oshi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Webhook -> Fear",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Webhook -> Rocket Courier",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Webhook -> Salez PK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Wacloud - Failed",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Watix Failed Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Oshi": {
+      "main": [
+        [
+          {
+            "node": "Webhook -> Oshi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "729d67ad-532c-4c04-9719-db4166fe977e",
+  "activeVersionId": "0d404101-30c5-46bd-b8d2-bf18dbf55f9c",
+  "versionCounter": 265,
+  "triggerCount": 1,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-05-29T08:05:28.866Z",
+      "createdAt": "2026-05-29T08:05:28.866Z",
+      "role": "workflow:owner",
+      "workflowId": "ffMz1x6IusLSePXs",
+      "projectId": "ml4y4dQWNzxnwMiX",
+      "project": {
+        "updatedAt": "2026-05-30T08:09:18.560Z",
+        "createdAt": "2026-05-29T07:55:14.084Z",
+        "id": "ml4y4dQWNzxnwMiX",
+        "name": "Anas Iqbal <devsol.pk@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "86537309-eed6-4855-ab60-e869a9d54ccb"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": null,
+    "description": null
+  }
+}
